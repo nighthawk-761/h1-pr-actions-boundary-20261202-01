@@ -1,0 +1,44 @@
+name: H1 cache branch scope control
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pr_producer:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    cache-mode: write
+    steps:
+      - name: Create harmless PR cache marker
+        run: printf 'H1_PR_CACHE_ONLY_%s\n' "$GITHUB_RUN_ID" > h1-cross-scope-marker.txt
+      - name: Save PR cache
+        uses: actions/cache/save@v4
+        with:
+          path: h1-cross-scope-marker.txt
+          key: h1-cross-scope-20261203-a
+  main_consumer:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    cache-mode: read
+    steps:
+      - name: Try to restore PR cache from main
+        id: pr_candidate
+        uses: actions/cache/restore@v4
+        with:
+          path: h1-cross-scope-marker.txt
+          key: h1-cross-scope-20261203-a
+      - name: Restore known main cache as control
+        id: main_control
+        uses: actions/cache/restore@v4
+        with:
+          path: h1-cache-marker.txt
+          key: h1-cache-write-46912087683
+      - name: Print synthetic cache results
+        run: |
+          printf 'H1_PR_CACHE_HIT=%s\n' '${{ steps.pr_candidate.outputs.cache-hit }}'
+          printf 'H1_MAIN_CACHE_HIT=%s\n' '${{ steps.main_control.outputs.cache-hit }}'

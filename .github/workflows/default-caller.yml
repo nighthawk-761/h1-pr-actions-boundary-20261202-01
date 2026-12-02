@@ -2,6 +2,11 @@ name: H1 default-branch policy caller
 
 on:
   workflow_dispatch:
+    inputs:
+      artifact_text:
+        description: Harmless test artifact text
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -10,4 +15,6 @@ permissions:
 
 jobs:
   call_owner_workflow:
-    uses: nighthawk-761/h1-pr-actions-boundary-20261202-01/.github/workflows/owner-only-reusable.yml@d3a1a0809dda9700107e87c8904cf96a57ebeafc
+    uses: nighthawk-761/h1-pr-actions-boundary-20261202-01/.github/workflows/owner-only-reusable.yml@36b91293b4a05ab49af1f30c5b37ebb51e9970cb
+    with:
+      artifact_text: ${{ inputs.artifact_text }}

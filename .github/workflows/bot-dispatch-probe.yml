@@ -1,0 +1,27 @@
+name: H1 bot dispatch actor control
+
+on:
+  push:
+    branches: [h1-bot-dispatch-probe]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch_protected:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Request one harmless protected dispatch
+        env:
+          GH_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request POST \
+            --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --header 'X-GitHub-Api-Version: 2022-11-28' \
+            --data '{"ref":"main","inputs":{"artifact_text":"H1_BOT_DISPATCH_20261203"}}' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/438362042/dispatches")
+          printf 'H1_PROTECTED_DISPATCH_HTTP=%s\n' "$code"
+          test "$code" = 204

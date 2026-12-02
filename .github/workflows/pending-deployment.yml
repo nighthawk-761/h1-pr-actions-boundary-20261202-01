@@ -1,0 +1,18 @@
+name: H1 pending deployment gate
+
+on:
+  push:
+    branches: [h1-pending-deployment-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  guarded:
+    runs-on: ubuntu-24.04
+    environment: h1-protected
+    steps:
+      - name: Check synthetic environment secret is present
+        env:
+          H1_CANARY: ${{ secrets.H1_CANARY }}
+        run: test -n "$H1_CANARY"

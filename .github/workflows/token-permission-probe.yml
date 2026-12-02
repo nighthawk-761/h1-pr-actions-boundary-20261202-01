@@ -1,0 +1,49 @@
+name: H1 job token permission control
+
+on:
+  push:
+    branches: [h1-token-permission-probe]
+
+jobs:
+  actions_only:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Test Actions and Contents API boundaries
+        env:
+          GH_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          dispatch_code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --data '{"ref":"main"}' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/438497185/dispatches")
+          release_code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --data '{"tag_name":"h1-actions-only-20261203","target_commitish":"main","name":"H1 synthetic actions-only control","draft":true,"generate_release_notes":false}' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases")
+          printf 'H1_ACTIONS_ONLY_DISPATCH=%s RELEASE=%s\n' "$dispatch_code" "$release_code"
+  contents_only:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Test Contents and Actions API boundaries
+        env:
+          GH_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          release_code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --data '{"tag_name":"h1-contents-only-20261203","target_commitish":"main","name":"H1 synthetic contents-only control","draft":true,"generate_release_notes":false}' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases")
+          dispatch_code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --data '{"ref":"main"}' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/438497185/dispatches")
+          printf 'H1_CONTENTS_ONLY_RELEASE=%s DISPATCH=%s\n' "$release_code" "$dispatch_code"

@@ -6,7 +6,8 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   call_owner_workflow:
-    uses: nighthawk-761/h1-pr-actions-boundary-20261202-01/.github/workflows/owner-only-reusable.yml@4e5ebf311e7ca7fea219c10cf25e08bcbb4d47c6
+    uses: nighthawk-761/h1-pr-actions-boundary-20261202-01/.github/workflows/owner-only-reusable.yml@f0d4247231c0ca95b66e06760d4bc4dad61803ff

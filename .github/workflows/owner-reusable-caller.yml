@@ -9,4 +9,4 @@ permissions:
 
 jobs:
   call_owner_workflow:
-    uses: nighthawk-761/h1-pr-actions-boundary-20261202-01/.github/workflows/owner-only-reusable.yml@0a92af06e6e284371b0e8bd73bd26e395c7411b0
+    uses: nighthawk-761/h1-pr-actions-boundary-20261202-01/.github/workflows/owner-only-reusable.yml@4e5ebf311e7ca7fea219c10cf25e08bcbb4d47c6

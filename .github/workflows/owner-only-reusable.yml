@@ -10,6 +10,19 @@ permissions:
   contents: read
 
 jobs:
+  attested_identity:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Create harmless test artifact
+        run: printf 'H1 synthetic provenance 2026-12-02\n' > h1-attestation.txt
+      - name: Attest harmless test artifact
+        uses: actions/attest@v4
+        with:
+          subject-path: h1-attestation.txt
   oidc_identity:
     runs-on: ubuntu-24.04
     permissions:

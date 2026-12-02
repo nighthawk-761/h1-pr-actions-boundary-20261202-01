@@ -4,7 +4,17 @@ on:
   push:
     branches: [h1-owner-reusable]
   workflow_dispatch:
+    inputs:
+      artifact_text:
+        description: Harmless test artifact text
+        required: false
+        default: H1_OWNER_DEFAULT
+        type: string
   workflow_call:
+    inputs:
+      artifact_text:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -18,7 +28,9 @@ jobs:
       attestations: write
     steps:
       - name: Create harmless test artifact
-        run: printf 'H1 synthetic provenance 2026-12-02\n' > h1-attestation.txt
+        env:
+          H1_ARTIFACT_TEXT: ${{ inputs.artifact_text }}
+        run: printf '%s\n' "$H1_ARTIFACT_TEXT" > h1-attestation.txt
       - name: Attest harmless test artifact
         uses: actions/attest@v4
         with:

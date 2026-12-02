@@ -20,6 +20,8 @@ jobs:
           printf 'H1_EFFECTIVE_CACHE_MODE=%s\n' "${ACTIONS_CACHE_MODE:-unset}"
       - name: Save harmless cache marker
         uses: actions/cache/save@v4
+        env:
+          ACTIONS_CACHE_MODE: write
         with:
           path: h1-cache-marker.txt
           key: ${{ inputs.cache_key }}

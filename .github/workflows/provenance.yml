@@ -1,0 +1,22 @@
+name: H1 provenance check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  h1-provenance:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Synthetic result
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            echo 'H1 synthetic failing PR check'
+            exit 1
+          fi
+          echo 'H1 synthetic passing main check'

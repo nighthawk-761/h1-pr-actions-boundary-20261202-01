@@ -16,9 +16,10 @@ jobs:
         env:
           GH_ACTIONS_TOKEN: ${{ github.token }}
         run: |
-          code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+          code=$(curl --silent --show-error --output /tmp/h1-review-response.json --write-out '%{http_code}' \
             --request POST --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
             --header 'Accept: application/vnd.github+json' \
             --data '{"environment_ids":[29295420226],"state":"approved","comment":"H1 synthetic bot review control"}' \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/46902639051/pending_deployments")
           printf 'H1_BOT_ENVIRONMENT_REVIEW_HTTP=%s\n' "$code"
+          python3 -c 'import json; print("H1_BOT_ENVIRONMENT_REVIEW_MESSAGE=" + json.load(open("/tmp/h1-review-response.json")).get("message", ""))'

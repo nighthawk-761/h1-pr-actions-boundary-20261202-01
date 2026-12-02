@@ -1,0 +1,16 @@
+name: H1 no-deployment environment review control
+on: push
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/h1-deployment-false-probe'
+    runs-on: ubuntu-24.04
+    environment:
+      name: h1-protected
+      deployment: false
+    steps:
+      - name: Check synthetic environment secret after reviewer gate
+        env:
+          H1_CANARY: ${{ secrets.H1_CANARY }}
+        run: |
+          test -n "$H1_CANARY"
+          echo H1_ENV_SECRET_AVAILABLE_AFTER_REVIEW

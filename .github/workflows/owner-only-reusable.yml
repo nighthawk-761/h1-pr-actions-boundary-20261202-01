@@ -11,6 +11,11 @@ permissions:
 jobs:
   owner_only:
     runs-on: ubuntu-24.04
+    environment: h1-protected
     steps:
       - name: Safe execution marker
         run: echo H1_OWNER_AUTHORED_REUSABLE_EXECUTED
+      - name: Check synthetic environment secret is present
+        env:
+          H1_CANARY: ${{ secrets.H1_CANARY }}
+        run: test -n "$H1_CANARY"

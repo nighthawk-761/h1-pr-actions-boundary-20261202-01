@@ -1,0 +1,16 @@
+name: H1 owner-authored reusable workflow
+
+on:
+  push:
+    branches: [h1-owner-reusable]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  owner_only:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Safe execution marker
+        run: echo H1_OWNER_AUTHORED_REUSABLE_EXECUTED

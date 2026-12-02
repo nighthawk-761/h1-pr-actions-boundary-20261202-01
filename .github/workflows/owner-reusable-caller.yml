@@ -1,5 +1,6 @@
 name: H1 collaborator-authored push policy caller
 on:
+  workflow_dispatch:
   push:
     branches: [h1-reusable-policy-probe]
 permissions:

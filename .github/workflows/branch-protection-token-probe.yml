@@ -1,0 +1,23 @@
+name: H1 branch protection token control
+
+on:
+  push:
+    branches: [h1-branch-protection-token-probe]
+
+permissions:
+  contents: write
+
+jobs:
+  protected_write:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Attempt one harmless protected branch write
+        env:
+          GH_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request PUT --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --data '{"message":"H1 harmless protected main write control","content":"SDFfUFJPVEVDVEVEX01BSU5fQUNUSU9OU18yMDI2MTIwMwo=","branch":"main"}' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/h1-token-protection-control.txt")
+          printf 'H1_ACTIONS_PROTECTED_MAIN_WRITE_HTTP=%s\n' "$code"

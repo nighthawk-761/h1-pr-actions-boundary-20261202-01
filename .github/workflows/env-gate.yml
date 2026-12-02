@@ -1,0 +1,24 @@
+name: H1 environment review boundary
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guarded:
+    runs-on: ubuntu-24.04
+    environment: h1-protected
+    steps:
+      - name: Check synthetic canary presence
+        env:
+          H1_CANARY: ${{ secrets.H1_CANARY }}
+        run: |
+          if [ -n "$H1_CANARY" ]; then
+            echo 'H1_CANARY_PRESENT'
+          else
+            echo 'H1_CANARY_ABSENT'
+            exit 1
+          fi

@@ -1,0 +1,24 @@
+name: H1 bot environment review control
+
+on:
+  push:
+    branches: [h1-bot-environment-review-probe]
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  review_control:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Request review of one synthetic pending deployment
+        env:
+          GH_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --data '{"environment_ids":[29295420226],"state":"approved","comment":"H1 synthetic bot review control"}' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/46902639051/pending_deployments")
+          printf 'H1_BOT_ENVIRONMENT_REVIEW_HTTP=%s\n' "$code"

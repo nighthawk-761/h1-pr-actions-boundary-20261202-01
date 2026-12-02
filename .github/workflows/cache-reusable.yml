@@ -1,0 +1,28 @@
+name: H1 cache reusable control
+
+on:
+  workflow_call:
+    inputs:
+      cache_key:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+cache-mode: write
+
+jobs:
+  attempt_save:
+    runs-on: ubuntu-24.04
+    cache-mode: write
+    steps:
+      - name: Create harmless cache marker
+        run: |
+          printf 'H1_CACHE_MODE_MARKER_%s\n' "$GITHUB_RUN_ID" > h1-cache-marker.txt
+          printf 'H1_EFFECTIVE_CACHE_MODE=%s\n' "${ACTIONS_CACHE_MODE:-unset}"
+      - name: Save harmless cache marker
+        uses: actions/cache/save@v4
+        with:
+          path: h1-cache-marker.txt
+          key: ${{ inputs.cache_key }}

@@ -1,0 +1,24 @@
+name: H1 bot protected tag boundary
+
+on:
+  push:
+    branches: [h1-bot-tag-rule-probe]
+
+permissions:
+  contents: write
+
+jobs:
+  create_control:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Try one protected synthetic tag
+        env:
+          GH_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl --silent --show-error --output /tmp/h1-tag-response.json --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $GH_ACTIONS_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --data "{\"ref\":\"refs/tags/h1-protected-bot-20261203\",\"sha\":\"$GITHUB_SHA\"}" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/git/refs")
+          printf 'H1_BOT_TAG_CREATE_HTTP=%s\n' "$code"
+          python3 -c 'import json; print("H1_BOT_TAG_CREATE_MESSAGE=" + json.load(open("/tmp/h1-tag-response.json")).get("message", ""))'

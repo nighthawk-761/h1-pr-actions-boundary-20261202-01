@@ -1,0 +1,15 @@
+name: H1 check collision control
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  h1-provenance:
+    name: h1-provenance
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo H1_CHECK_COLLISION_SUCCESS

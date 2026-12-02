@@ -1,0 +1,16 @@
+name: H1 protected environment case control
+on: push
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/h1-env-case-probe'
+    runs-on: ubuntu-24.04
+    environment:
+      name: H1-PROTECTED
+      deployment: false
+    steps:
+      - name: Check synthetic secret only after reviewer gate
+        env:
+          H1_CANARY: ${{ secrets.H1_CANARY }}
+        run: |
+          test -n "$H1_CANARY"
+          echo H1_CASE_SECRET_AVAILABLE_AFTER_REVIEW

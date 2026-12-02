@@ -32,10 +32,11 @@ jobs:
           payload = token.split('.')[1]
           claims = json.loads(base64.urlsafe_b64decode(payload + '=' * (-len(payload) % 4)))
           selected = {key: claims.get(key) for key in (
-              'aud', 'actor', 'event_name', 'repository', 'ref', 'job_workflow_ref', 'job_workflow_sha'
+              'aud', 'actor', 'event_name', 'repository', 'ref', 'sub', 'job_workflow_ref', 'job_workflow_sha'
           )}
           assert selected['actor'] == 'Kodiak-T'
           assert 'owner-only-reusable.yml@' in selected['job_workflow_ref']
+          assert 'job_workflow_ref:' in selected['sub']
           print(json.dumps(selected, sort_keys=True))
           PY
   owner_only:

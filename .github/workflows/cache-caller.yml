@@ -1,0 +1,21 @@
+name: H1 cache mode caller control
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+cache-mode: none
+
+jobs:
+  restricted:
+    cache-mode: none
+    uses: ./.github/workflows/cache-reusable.yml
+    with:
+      cache_key: h1-cache-none-${{ github.run_id }}
+  allowed:
+    cache-mode: write
+    uses: ./.github/workflows/cache-reusable.yml
+    with:
+      cache_key: h1-cache-write-${{ github.run_id }}

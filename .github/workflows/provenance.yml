@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
@@ -19,4 +20,4 @@ jobs:
             echo 'H1 synthetic failing PR check'
             exit 1
           fi
-          echo 'H1 synthetic passing main check'
+          echo 'H1 synthetic passing called check'

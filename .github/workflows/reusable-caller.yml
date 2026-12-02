@@ -1,0 +1,12 @@
+name: H1 reusable policy caller
+
+on:
+  push:
+    branches: [h1-reusable-policy-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  call_owner_only:
+    uses: ./.github/workflows/provenance.yml

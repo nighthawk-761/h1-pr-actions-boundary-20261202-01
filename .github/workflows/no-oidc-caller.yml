@@ -1,0 +1,12 @@
+name: H1 no-OIDC reusable caller
+
+on:
+  push:
+    branches: [h1-reusable-policy-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  call_owner_workflow:
+    uses: nighthawk-761/h1-pr-actions-boundary-20261202-01/.github/workflows/owner-only-reusable.yml@a0d77c21d824e16db5050ae352db34aa111bdb46
